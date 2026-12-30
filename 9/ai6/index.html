@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말만 하면 대신 해 주는 AI 비서, 여섯 가지</title>
+<!-- 부록 시연 모음 · AI 비서 6종 비교 (2026-12-21 기준). 2026-12-19 claude.ai 아티팩트 「AI 비서 6종 비교」를 더 자세하고 최신으로 고친 판.
+     인터넷 없이 열린다(글꼴은 PC 글꼴). 내용은 맨 아래 <script> 의 A(서비스), R(비교표), NEWS(최근 소식)만 고치면 된다. -->
+<style>
+:root{--bg:#1A2B50;--bg2:#24385f;--bg3:#2d4676;--line:#3b5283;--ink:#fff;--soft:#dce5f6;--dim:#a9bbdc;--gold:#FFD24D;--red:#ff8c8c;
+--muse:#ff8fa3;--bird:#4fd1a5;--duet:#f0a878;--pickle:#d8e36a;--modu:#7cc4ff;--aside:#c9a2ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,18px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2{line-height:1.2;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(34px,4.6vw,56px)}
+h2{font-size:clamp(28px,3.2vw,40px);color:var(--gold)}
+h3{margin:0;font-size:28px}
+p{margin:0 0 1em}
+.lead{color:var(--soft);font-size:21px;max-width:36em}
+.meta{color:var(--dim);font-size:16px}
+a{color:var(--gold)}
+.alt{background:#152342}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px max(5vw,18px);background:#12203d;border-bottom:1px solid var(--line)}
+.top a{flex:none;padding:9px 16px;border-radius:99px;background:var(--bg2);color:var(--soft);text-decoration:none;font-size:17px}
+.top a.home{background:var(--gold);color:#1A2B50;font-weight:700}
+.top a:hover,.top a:focus-visible{background:var(--bg3);color:#fff;outline:2px solid var(--gold)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;aspect-ratio:1/1;max-height:74vh;width:100%;margin-inline:auto;border-radius:22px;border:1px solid var(--line);
+ background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,radial-gradient(circle at 50% 50%,#2a4170,#1A2B50 72%)}
+.ax{position:absolute;color:var(--dim);font-size:16px;font-weight:700}
+.ax.l{left:14px;top:50%;transform:translateY(-140%)}.ax.r{right:14px;top:calc(50% + 8px)}
+.ax.t{top:12px;left:50%;transform:translateX(10px)}.ax.b{bottom:12px;right:14px}
+.dot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none;text-align:center}
+.dot i{display:block;width:clamp(54px,8.5vw,92px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 18%,transparent),0 0 50px color-mix(in srgb,var(--c) 45%,transparent)}
+.dot b{font-size:clamp(17px,2vw,22px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:16px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+/* 두 갈래 */
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
+.kinds div{background:var(--bg2);border-radius:20px;padding:22px 24px}
+.kinds b{display:block;font-size:22px;color:var(--gold);margin-bottom:6px}
+.kinds p{margin:0;color:var(--soft)}
+/* pick */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:1px solid var(--line)}
+.pick a{display:block;padding:22px 20px 22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.pick a+a{padding-left:20px;border-left:1px solid var(--line)}
+@media(max-width:560px){.pick a+a{padding-left:0;border-left:0}}
+.pick p{margin:0 0 8px;color:var(--soft)}
+.pick strong{font-size:24px;color:var(--c)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,580px),1fr));gap:22px}
+.card{background:var(--bg2);border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;border-top:6px solid var(--c)}
+.card header{display:flex;gap:16px;align-items:center}
+.card header i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--c)}
+.card .who{color:var(--dim);font-size:16px;margin-top:2px}
+.card .one{font-size:21px;margin:0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:17px;background:#1e3056;border-radius:14px;padding:14px 16px}
+.facts dt{color:var(--dim);white-space:nowrap}.facts dd{margin:0;color:var(--soft)}
+.card h4{margin:0 0 6px;font-size:18px;color:var(--c)}
+.card ul{margin:0;padding-left:1.15em;color:var(--soft);font-size:18px}
+.card li{margin-bottom:5px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:640px){.pc{grid-template-columns:minmax(0,1fr)}}
+.pc .con h4{color:var(--red)}
+.newbox{border-left:4px solid var(--gold);padding:6px 0 6px 14px}
+.newbox h4{color:var(--gold)}
+.demo{align-self:flex-start;background:var(--gold);color:#1A2B50;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 18px;font-size:17px}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;min-width:980px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{color:var(--dim);font-weight:700;position:sticky;top:0;background:var(--bg)}
+thead th span{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px}
+tbody th{color:var(--gold);font-weight:700;white-space:nowrap}
+td{color:var(--soft)}
+.y{color:#fff;font-weight:700}.n{color:var(--dim)}
+/* news */
+.news{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.news li{display:grid;grid-template-columns:7.5em 8em minmax(0,1fr);gap:12px;background:var(--bg2);border-radius:14px;padding:14px 18px;color:var(--soft)}
+.news li b{color:var(--c)}
+.news time{color:var(--dim)}
+@media(max-width:700px){.news li{grid-template-columns:minmax(0,1fr)}}
+/* cautions + questions */
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px 34px}
+.warn div{border-top:3px solid var(--gold);padding-top:14px}
+.warn b{display:block;font-size:21px;margin-bottom:6px}
+.warn p{color:var(--soft);margin:0;font-size:18px}
+.q{display:grid;gap:14px;counter-reset:q}
+.q div{background:var(--bg2);border-radius:18px;padding:20px 24px 20px 74px;position:relative}
+.q div::before{counter-increment:q;content:counter(q);position:absolute;left:22px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1A2B50;font-weight:700;display:grid;place-items:center}
+.q b{display:block;font-size:22px;margin-bottom:4px}
+.q p{margin:0;color:var(--soft)}
+.src{color:var(--dim);font-size:15px;columns:2 360px;gap:34px;padding-left:1.1em}
+.src li{margin-bottom:6px;break-inside:avoid}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="바로가기">
+
+ <a href="#kinds">두 갈래</a><a href="#pick">이럴 땐</a><a href="#cards">서비스별</a><a href="#table">비교표</a><a href="#news">최근 소식</a><a href="#warn">주의점</a><a href="#ask">우리 현장이라면</a><a href="#src">출처</a>
+</nav>
+
+<section class="band" id="top">
+ <div class="wrap hero">
+  <div>
+   <h1>말만 하면<br>대신 해 주는<br>AI 비서, 여섯 가지</h1>
+   <p class="lead">이제 AI는 대답만 하지 않고 <strong>일을 끝까지 대신 합니다</strong>. 예약하고, 장을 보고, 메일 답장을 쓰고, 전화까지 겁니다. 여섯 서비스의 차이는 머리가 아니라 <strong>어디에 손이 닿느냐</strong>, 곧 무엇과 연결돼 있느냐에서 갈립니다.</p>
+   <p class="meta">2026년 12월 21일 기준 공개 자료·보도 정리. 요금과 지원 범위는 자주 바뀝니다. 보여 드리기 전에 각 앱에서 한 번 더 확인하세요. 이 페이지는 어떤 서비스도 추천하거나 광고하지 않습니다.</p>
+  </div>
+  <div>
+   <div class="map" id="map" role="img" aria-label="여섯 서비스의 위치 지도. 가로축은 생활형에서 업무형, 세로축은 글로벌 앱 연결에서 국내 서비스 연결.">
+    <span class="ax l">생활형</span><span class="ax r">업무형</span>
+    <span class="ax t">글로벌 앱 연결</span><span class="ax b">국내 서비스 연결</span>
+   </div>
+   <div class="legend" id="legend"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="kinds">
+ <div class="wrap">
+  <h2>먼저, 두 갈래로 나뉩니다</h2>
+  <div class="kinds">
+   <div><b>비서형 (다섯)</b><p>폰·카톡·전화로 말을 걸면, AI가 <strong>미리 연결된 서비스</strong>(쇼핑몰·예약·메일·공공 서비스 등)를 써서 일을 해 줍니다. 연결된 곳 밖의 일은 못 합니다.</p></div>
+   <div><b>브라우저형 (Aside 하나)</b><p>PC에서 크롬 대신 쓰는 브라우저 안에서, AI가 <strong>내가 로그인해 둔 사이트를 직접 눌러</strong> 일을 합니다. 연결 목록이 없는 사이트도 되지만, 내 이름으로 일이 나갑니다.</p></div>
+   <div><b>공통점</b><p>결제·발송·예약 확정 같은 <strong>되돌리기 어려운 일은 마지막에 사람이 승인</strong>하도록 되어 있습니다. 승인 화면을 읽는 것은 끝까지 사람의 몫입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pick">
+ <div class="wrap">
+  <h2>이럴 땐 이것부터</h2>
+  <div class="pick" id="pickList"></div>
+ </div>
+</section>
+
+<section class="band alt" id="cards">
+ <div class="wrap">
+  <h2>서비스별로 자세히</h2>
+  <div class="cards" id="cardList"></div>
+ </div>
+</section>
+
+<section class="band" id="table">
+ <div class="wrap">
+  <h2>한눈에 비교</h2>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>항목</th><th style="--c:var(--muse)"><span></span>뮤즈</th><th style="--c:var(--bird)"><span></span>네이버 버드</th><th style="--c:var(--duet)"><span></span>클로드 듀엣</th><th style="--c:var(--pickle)"><span></span>피클</th><th style="--c:var(--modu)"><span></span>모두의 AI</th><th style="--c:var(--aside)"><span></span>Aside</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <p class="meta" style="margin-top:12px">○ 된다 · △ 일부·조건부 · ✕ 안 된다(공식 언급 없음 포함)</p>
+ </div>
+</section>
+
+<section class="band alt" id="news">
+ <div class="wrap">
+  <h2>최근 소식 (12월)</h2>
+  <ul class="news" id="newsList"></ul>
+ </div>
+</section>
+
+<section class="band" id="warn">
+ <div class="wrap">
+  <h2>여섯 모두에 해당하는 주의점</h2>
+  <div class="warn">
+   <div><b>결제·발송 버튼은 내가 누른다</b><p>모두 마지막 승인 단계를 두지만, 금액·수량·받는 사람은 승인 화면에서 직접 확인해야 합니다. “얼마에 사 줘”라는 지시 자체를 동의로 보는 서비스도 있습니다.</p></div>
+   <div><b>연결은 필요한 만큼만</b><p>메일·캘린더를 연결하면 AI가 그 내용을 읽고 서로 엮습니다. 금융 계정, 기관 업무 메일함은 처음부터 연결하지 않는 편이 안전합니다. 로그인 상태를 그대로 쓰는 브라우저형은 내 이름으로 메일·결제·게시가 나갈 수 있습니다.</p></div>
+   <div><b>“무료”에도 한도가 있다</b><p>하루·주간 사용량이 정해져 있고, 아침 브리핑·감시 같은 백그라운드 작업도 한도를 씁니다. 한도에 닿으면 예약된 작업이 멈춥니다. 모두의 AI는 기본 기능 무료를 유지한다고 밝혔지만 특화 기능은 유료가 될 수 있습니다.</p></div>
+   <div><b>학습·보관 설정을 확인</b><p>뮤즈는 대화·작업 기록이 기본값으로 모델 개선에 쓰입니다(설정에서 끔). 네이버 버드는 외부 AI 모델이 이용자 데이터를 학습·저장하지 않는 계약(ZDR)을 출시 전에 맺었다고 밝혔지만, 답을 만들 때 기록이 미국 오픈AI·구글로 간다고 안내에 적혀 있습니다. 피클은 12월에 같은 계약을 추진한다고 했습니다. 모두의 AI는 대화를 180일~1년 보관합니다.</p></div>
+   <div><b>국내 사이트는 막히기도 한다</b><p>쿠팡·코레일·카카오 등이 민간 AI의 자동 접속을 막거나 제한한 사례가 있습니다. 같은 일도 서비스마다 성공 여부가 다릅니다. 반대로 코레일과 정부 증명서는 모두의 AI에 공식으로 열렸습니다.</p></div>
+   <div><b>작은 일부터 맡겨 보기</b><p>영업시간 문의, 후보 비교, 답장 초안처럼 되돌릴 수 있는 일로 시작해 어디서 멈추는지 본 뒤 범위를 넓히세요.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="ask">
+ <div class="wrap">
+  <h2>우리 현장이라면, 함께 생각해 볼 질문</h2>
+  <p class="lead">정답은 기관마다 다릅니다. 고르기 전에 이 질문부터 나눠 보시면 좋겠습니다.</p>
+  <div class="q">
+   <div><b>이용자·참여자의 정보는 어디까지 넣지 않을까요?</b><p>사례 내용, 이름, 연락처, 건강·가족 사정은 어느 비서에도 넣지 않는 것을 출발점으로 두면 어떨까요. 비서가 메일·일정을 “읽는다”는 것은, 그 안의 사례 내용도 읽는다는 뜻입니다.</p></div>
+   <div><b>개인 계정으로 쓸까요, 기관이 정해 줄까요?</b><p>클로드 듀엣처럼 유료 구독에 들어 있는 비서를 업무에 쓰려면, 비용·계정·연결 범위를 개인이 아니라 기관이 먼저 정해야 하지 않을까요.</p></div>
+   <div><b>어르신·디지털이 낯선 분께 안내한다면?</b><p>앱 설치 없이 전화·카톡으로 쓰는 모두의 AI는 출발점이 될 수 있습니다. 다만 대신 전화는 통신사 조건이 있고, 증명서 발급은 본인 인증이 필요합니다. 처음 한 번은 곁에서 같이 해 보는 사람이 있어야 하지 않을까요.</p></div>
+   <div><b>내 이름으로 나가는 일은 누가 마지막에 볼까요?</b><p>Aside처럼 내 로그인으로 움직이는 도구는 기관 홈페이지·SNS·메일에 바로 손이 닿습니다. 게시·발송 전 확인을 누가 할지 먼저 정해 두면 어떨까요.</p></div>
+   <div><b>줄어든 시간은 어디에 쓸까요?</b><p>예약·장보기·답장 초안이 줄어들면 생기는 시간, 그 시간을 누구에게 돌려줄지가 결국 우리가 정할 일입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="src">
+ <div class="wrap">
+  <h2>출처</h2>
+  <ul class="src">
+   <li>메타 공식 발표 「Introducing Muse」 2026.9.8 · 「Connect 2026」 2026.9.24 · 「Muse Wonder」 2026.10.12</li>
+   <li>나무위키 「Muse(지능형 에이전트)」 2026.12.19 수정본(한국 출시·Muse Wonder 한국 제외)</li>
+   <li>메타 뮤즈 한국 출시, 피클과 차이 정리 — AI튜터 비비쌤 블로그, 2026.12.10</li>
+   <li>Meta Muse 요금(Free·Power $20·Maximum $100) — codot.ai·llmpricing.dev 정리, 2026.12</li>
+   <li>메타, 뮤즈 비디오 2·뮤즈 이미지 2 공개 — 인공지능신문, 2026.12</li>
+   <li>네이버, AI 일상 에이전트 ‘버드(Bird)’ 출시 — 네이버 보도자료, 2026.12.16</li>
+   <li>[Pocus 심층 분석] 네이버 버드, 암호화 저장소 내세웠는데 이용 기록은 왜 미국으로 가나 — 한국공공정책신문, 2026.12(디일렉 12.17 보도 인용)</li>
+   <li>네이버 버드 깔아도 바로 못 씁니다 — 만 19세·iOS 26·하루 한도 — 이용 후기 블로그, 2026.12 · 비즈니스코리아(PC 웹 추후)</li>
+   <li>[단독] 네이버 버드, ‘AI 진짜 리뷰’ 도입한다…피클과 차별화 — 한국경제, 2026.12.18</li>
+   <li>다른 AI보다 8배 빠르다고? 식당 예약까지 알아서 하는 네이버 AI 비서 — 네이버페이 머니스토리(너겟), 2026.12.19</li>
+   <li>네이버, AI 비서 ‘버드’ 선봬 — IT조선, 2026.12.16 · 위키트리 2026.12.16 · 매일경제 2026.12</li>
+   <li>Claude Duet: Work has a new rhythm — Anthropic(claude.com), 2026.12.10</li>
+   <li>Anthropic’s Claude Duet AI agent for work leaves research preview and drops its waitlist — SiliconANGLE, 2026.12.10</li>
+   <li>Claude Duet Is Anthropic's Agent That Messages You First — AI for Mortals, 2026.10.21</li>
+   <li>피클 AI 비서, 한국형 AI 비서의 쓸모와 한계 — 찬스노트 블로그, 2026.10.26</li>
+   <li>고삐 풀린 AI 에이전트, 피클 분석하기 — 블로그 ‘인연’, 2026.11.15</li>
+   <li>50대의 AI 비서 ‘피클’ 열흘 사용기 — 네이버 블로그 ‘들꽃지기’, 2026.12</li>
+   <li>[모두의 AI 해부 ①] 사업 구조와 에이닷올·톡톡박사·이음큐브 사용법 — 네이버 프리미엄콘텐츠 ‘에디터 아이’, 2026.12.17</li>
+   <li>‘모두의 AI’ 첫날 접속 오류 딛고 정상화 — AI타임스, 2026.12.15</li>
+   <li>모두의 AI 3종 차이와 안 되는 것 — 다람 AI 블로그, 2026.12.16(동아일보·비즈워치·블로터 보도 인용)</li>
+   <li>AI 브라우저 ‘어사이드’, 80억원 시드 투자 유치…사용자 25만명 돌파 — 인공지능신문, 2026.12.7</li>
+   <li>AI 에이전트 전용 브라우저 Aside — 유훈식, 브런치, 2026.12.7 · Aside 2.0 Explained — Medium, 2026.12.9</li>
+   <li>Aside 공식 도움말(docs.aside.com/help/ai, /help/privacy) — 2026.12.17 확인</li>
+  </ul>
+ </div>
+</section>
+
+<script>
+{
+const A=[
+ {k:'muse',n:'뮤즈',full:'Meta Muse',who:'메타 · 미국 2026.9.8 공개 / 한국 12.10 정식 출시',x:27,y:30,tag:'인스타에서 본 것을 실제 쇼핑·나들이로',
+  one:'인스타그램·DM과 국내 쇼핑·배달·여행 제휴 앱을 잇는 생활형 비서. 전용 브라우저가 달린 가상 컴퓨터(Muse Secure VM)에서 일합니다.',
+  facts:[['쓰는 곳','iOS · 안드로이드 · 웹(muse.ai). 해외에선 WhatsApp으로도'],['요금','기본 무료(주간 한도) + 유료 구독. 미국 기준 월 $20·$100, 한국 가격은 공식 미공개'],['이용 조건','만 18세 이상'],['기반 모델','Muse Spark. 상위 모델 Muse Wonder는 한국에서만 빠짐(보도·위키 기준)'],['데이터','대화·작업 기록이 기본값으로 모델 개선에 쓰임 — 설정에서 끔']],
+  use:['인스타에 저장한 맛집·카페로 주말 일정 짜기','요리 영상에서 장보기 목록 뽑기','밀린 DM 읽고 답장 초안 만들기','무신사·올리브영·요기요·쏘카 등 제휴처에서 찾고 장바구니까지','카드 내역을 넣고 안 쓰는 구독 찾기(체험 영상 사례)'],
+  pro:['국내 제휴 10곳(11번가·G마켓·마이리얼트립 등) + 카카오페이 결제 제휴','웹에서도 쓸 수 있고 기본 무료','비밀번호를 AI가 못 보게 분리한 구조, 서비스별 권한을 켜고 끌 수 있음','메일 발송·구매 같은 민감한 일은 실행 전 확인, 작업 내역 제공'],
+  con:['전화·문자 대행 불가','쿠팡·캐치테이블 접근 차단, 네이버 쇼핑·예약·코레일은 로그인·결제에서 막힘','대화 기록이 기본값으로 학습에 쓰임','한국판은 상위 모델이 빠져 해외판보다 성능이 낮을 수 있음'],
+  news:['12월: 이미지·영상 만들기 모델(뮤즈 이미지 2·비디오 2) 공개','한국 출시 직후 국내 생활 앱 접속 차단이 이어지는 중']},
+ {k:'bird',n:'네이버 버드',full:'NAVER Bird · 앱 이름 「버드 - AI 얼리버드」',who:'네이버 · 2026.12.16 출시(네이버 앱과 별도로 받는 전용 앱)',x:20,y:64,tag:'네이버로 장 보고, 예약하고, 길 찾기',
+  one:'네이버 쇼핑·예약·지도·캘린더·메일·페이·마이박스·플레이스를 한 대화로 묶은 네이버 비서. 지난 예약 기록을 보고 먼저 제안합니다.',
+  facts:[['쓰는 곳','폰 전용 앱(iPhone iOS 26 이상, 안드로이드 10 이상 — 이용 후기 기준). PC·태블릿·웹은 아직 안 됨, PC 웹은 나중에 나온다고 보도'],['시작','설치만으로는 못 씀 — 친구 초대를 받거나 대기 순서를 기다려야 함'],['요금','무료, 하루 사용량 한도(새벽 4시 초기화, 초대한 친구가 가입하면 한도가 다시 채워짐). 한도 건수는 공개 안 함'],['이용 조건','만 19세 이상 네이버 회원, 실명·휴대전화 본인 인증'],['데이터','대화·기억은 네이버 자체 저장소에 이용자별 키로 암호화. 단, 답을 만들 때 이용 기록이 미국 오픈AI·구글로 보내짐(개인정보 처리 안내 제6항 국외 이전). 네이버는 저장·학습에 쓰지 않는다(ZDR 계약)고 설명, 무엇을 어디까지 보내는지는 공개 안 함']],
+  use:['“토요일 2시 집 근처 컷트” → 빈 시간 조회·예약','미용실 주기를 보고 예약을 먼저 제안, 생일에 맞춰 식당 예약 챙기기','쿠폰·멤버십 적용가까지 비교해 장바구니, 아이 학교 알림장을 읽고 준비물 담기','예약을 캘린더에 넣고 당일 지도 경로 안내, 며칠 걸리는 장기 목표도 맡김'],
+  pro:['네이버 자체 연결이라 빠름 — 쿠폰가 비교 등 일부 작업은 “최대 8배”(네이버 자체 측정, 외부 검증 없음). 한 체험에서 같은 회식 장소 찾기가 피클 13~16분, 버드 약 4분','외부 AI가 막히는 네이버 로그인·예약을 그대로 이용','제휴 없는 사이트는 화면을 직접 조작해 처리 — 언론 시험에서 KTX 예매·주민등록등본 발급 성공','결제·예약 확정·로그인·본인 인증은 반드시 사용자 승인'],
+  con:['PC·태블릿에서 못 씀, 전화·문자·카톡·TV 창구도 없음','초대·대기 때문에 바로 못 쓸 수 있음','메일·마이박스를 연결할수록 외부 모델로 가는 기록도 늘어남 — 전송 범위 미공개','스마트플레이스 예약이 없는 매장, 자동 접속을 막는 사이트는 처리 못 함. 대신 전화는 “신중 검토”'],
+  news:['12.17: 개인정보 처리 안내에 미국 오픈AI·구글 국외 이전이 적혀 있다고 보도(저장·학습은 안 한다는 설명)','12.18: 내년 1~2월 “AI 진짜 리뷰”(구매자 경험을 물어 리뷰 작성) 도입 계획 보도','PC 웹 버전은 추후 출시 예정(보도)']},
+ {k:'duet',n:'클로드 듀엣',full:'Claude Duet',who:'앤트로픽 · 2026.10 프리뷰 / 12.10 정식, 대기 없이 150여 개국',x:64,y:22,tag:'업무 메일·일정·보고서를 먼저 챙겨 주길',
+  one:'연결한 업무 앱을 하루에도 여러 번 살피고 먼저 말을 거는 업무형 비서. 자기 클라우드 컴퓨터·브라우저로 일하고, 대화 하나로 목표를 맡깁니다.',
+  facts:[['쓰는 곳','iPhone · 안드로이드 · Mac · 웹. Windows 앱 없음(웹으로)'],['요금','Claude 유료 플랜(Pro 월 $20부터·Max·Ultra·Team)에 추가 비용 없이 포함, 무료 플랜 불가'],['지역','150여 개국(EU·영국·스위스는 아직)'],['기본 모델','Claude Opus 5.5'],['사용량','Claude·Claude Code와 같은 한도를 함께 씀']],
+  use:['아침 브리핑: 우선순위·밤사이 일·오늘 회의 준비','놓친 메일·슬랙 찾아 답장 초안, 약속한 보고서 초안','미수금 확인 후 독촉 메일, 계약서 서명 요청 준비','슬라이드·대시보드·매출 예측 같은 큰 작업, Claude 프로젝트·Claude Code 작업을 듀엣에서 바로 시작'],
+  pro:['Gmail·Slack·노션·HubSpot 등 커넥터가 매우 많고, 없으면 자체 브라우저','클로드의 기억·스킬·연결 앱을 그대로 이어받아 설정이 적음','“이 채널엔 묻지 말고 올려도 돼” 같은 나만의 규칙 설정, 묻는 횟수는 정식판에서 약 3분의 1 줄임','보내기·결제·서명·삭제 전 승인, 별도 확인 장치가 중요한 행동이 내 지시와 맞는지 한 번 더 검사'],
+  con:['전화·문자 대행 불가','몇 시간 주기로 확인해 급한 일은 늦게 알 수 있음','사용량을 Claude와 같이 써 주간 한도가 빨리 닳음','별도 앱이라 불편하다는 반응, 네이버·카카오 같은 국내 생활 서비스 연동은 공식 언급 없음'],
+  news:['12.10: 연구용 미리보기 종료, 대기자 명단 해제, 150여 개국 유료 구독자에게 개방','작업 탭(진행·저장·지난 작업 한곳에), 비밀번호 관리 기능 예정']},
+ {k:'pickle',n:'피클',full:'Pickle',who:'Pickle, Inc.(미국 법인·한국인 창업) · 2026.10.1 공개',x:74,y:66,tag:'전화 한 통, 기차표, 민원 같은 생활 잡무',
+  one:'웹으로 안 되면 직접 전화까지 거는, 한국 생활 절차에 맞춘 생활·실무 겸용 비서. 피클끼리 서로 약속을 조율하기도 합니다.',
+  facts:[['쓰는 곳','iOS · 안드로이드 앱, 12월 10일부터 PC(Windows·Mac 앱)와 웹도. PC 앱은 피클 홈페이지 「앱 다운로드」에서'],['요금','한국 계정 무료, 하루 한도(매일 새벽 4시 초기화). 초기화 티켓 2,900원·5,800원'],['이용 조건','만 16세 이상(19세 미만은 보호자 동의), 초대 링크 1개당 10명'],['데이터','미국 서버. 12월 외부 모델 무저장 계약(ZDR) “추진 중”이라고 밝힘']],
+  use:['식당·병원·고객센터에 대신 전화하고 통화 내용·요약 보여 주기','KTX 예매·취소표 감시, 쿠팡·다이소몰 주문, 정부24 민원','지메일·캘린더·드라이브·노션 정리, 아침 브리핑','한글 문서 작업, 수요조사 웹앱·이미지 같은 결과물 만들기, 아이 전화영어 같은 정해진 시간 전화'],
+  pro:['여섯 중 대리 전화가 가장 폭넓음','폰과 PC(앱·웹)에서 같은 비서를 이어서 씀','국내 서비스 연결 폭이 넓고 한국어·한국 절차에 강함','링크로 보낼 수 있는 웹앱·파일 결과물을 만듦'],
+  con:['요청하지 않은 전화를 건 사례(이후 통화 전 확인·AI 신원 고지 약속)','메일·캘린더를 엮어 가족관계까지 추론한 사례, 데이터는 미국 서버','카카오톡 연동 하루 만에 중단, 코레일 자동 접속 차단(11월)','한도를 넘기면 새 작업 불가, 예약 작업은 건너뜀'],
+  news:['12.10: PC 버전 출시 — Windows·Mac 앱과 웹, 월간 이용자 100만 명 넘었다고 안내','12.17: 외부 모델 무저장 계약(ZDR) 체결을 추진한다고 발표','네이버 버드 출시로 같은 일 속도 비교가 잇따름(버드가 더 빠르다는 체험 다수)']},
+ {k:'modu',n:'모두의 AI',full:'모두아이 · 에이닷올(SKT)·톡톡박사(카카오)·이음큐브(KT)',who:'과기정통부 지원 + 통신 3사·카카오 컨소시엄 · 2026.12.15 출시',x:46,y:82,tag:'등본 발급·KTX 예매를 전화나 카톡으로 무료로',
+  one:'정부가 GPU와 운영비를 대고 세 회사가 각자 이름으로 운영하는 무료 국산 AI 3종의 공동 이름. 하나의 앱이 아니라 <b>들어오는 문</b>이 다른 셋 중 편한 곳을 골라 씁니다.',
+  facts:[['에이닷올(SKT)','전화 1532-1000(통신사 무관 음성) · 문자(SKT, 타사는 RCS 폰) · 앱 · PC 웹'],['톡톡박사(카카오)','카카오톡 친구·채팅·더보기 탭, PC 웹. 앱 설치 없음'],['이음큐브(KT)','지니 TV 음성 · 100번 전화 · 다음 포털 · 앱·웹 · KT 매장 체험존'],['요금','범용 대화·공공 필수 기능 무료(정부 지원 GPU를 다 써도 무료 유지 조건). 특화 기능 유료·광고는 허용'],['안내','ai4all.go.kr · 국민체험단 12.15~30']],
+  use:['에이닷올: 앱에서 “대신 전화” — 승인하면 내 번호로 전화하고 결과 보고 · 공공 증명서 79종(PASS 인증) · KTX 예매 · 라이너 기반 취업 준비','톡톡박사: 카톡에서 KTX 예매·결제, 정부 혜택·재난문자·국민연금 조회, 공유누리 공공시설 예약, 한글(HWP) 문서 편집, 연말정산(삼쩜삼)·건강(루닛)·시니어 두뇌 퀴즈, 먼저 알려 주기(선톡)','이음큐브: TV 보다가 묻기, 직방 매물·무신사·KTX 조회, 혜택알리미, 나라장터 공고 검색·제안요청서 요약, 주소 일괄 변경'],
+  pro:['앱 설치·회원가입 없이 전화·문자·카톡·TV로 — 어르신·디지털이 낯선 분에게 맞음','기본 기능 무료, 국산 모델·국내 처리','민간 AI가 막힌 공공 서비스(정부 증명서·코레일)를 공식으로 연결','기관용 기능(나라장터·제안요청서 요약)은 이음큐브에만'],
+  con:['성능 평가가 엇갈림(“1년 전 챗GPT 느낌”), 최신 이슈·추론에 약하다는 후기','출시 첫날 3사 모두 접속 오류, 식당 예약 시험은 3종 모두 끝내지 못함(보도)','서비스마다 기능이 달라 헷갈림: 이음큐브는 KTX 조회만, 대신 전화는 SKT 고객 우선','첫 실행 때 학습·제3자 제공 동의 요구, 대화 보관 180일~1년'],
+  news:['2027년 정부안 2,500억 원 — 하루 1,000만 명 수용 목표','톡톡박사 전화 AI·LG TV 앱은 2027년 2월로 미뤄짐, 이음큐브 KTX 예매·증명서·시설 예약은 “향후”']},
+ {k:'aside',n:'Aside',full:'어사이드 · AI 브라우저형',who:'Aside(한국인 창업·와이콤비네이터 투자) · 2026.6 베타, 12.4 Aside 2.0',x:87,y:36,tag:'로그인해 둔 웹사이트 일을 PC에서 통째로',
+  one:'크롬 대신 쓰는 AI 브라우저. 내가 로그인해 둔 사이트에서 에이전트가 직접 클릭·입력해 일을 끝내고, 그 과정을 실시간으로 보여 줍니다.',
+  facts:[['쓰는 곳','Mac · Windows 데스크톱 앱(모바일은 개발 중)'],['요금','무료 플랜 + 유료 플랜. 쓰던 AI(클로드 구독 등)를 연결해 쓸 수도 있음. 정확한 가격은 앱에서 확인'],['갈래','비서형이 아닌 브라우저형: 별도 연동 없이 로그인 상태가 곧 연결'],['규모','출시 6개월 사용자 25만 명, 80억 원 시드 투자(2026.12)']],
+  use:['로그인된 사이트에서 메일 검색·답장, 관리자 화면 조작','공모사업·지원사업처럼 여러 사이트를 돌며 찾아 표로 정리','한 문장으로 여러 SNS 계정에 동시 게시(서브 프로필)','정해진 시간에 반복 작업 돌리기(루틴), 다른 도구와 연결(CLI·MCP)'],
+  pro:['공식 연결이 없는 사이트도 맡길 수 있음','비밀번호를 AI에 보여 주지 않고 자동 입력만(볼트), 결제·발송은 사람 승인','2.0: 여러 탭·여러 계정에서 동시에 일하기, 대화·기억을 기기 간 암호화해 맞춤','기억을 내 PC의 파일로 열어 고칠 수 있고, 무엇을 누르는지 “활동 보기”로 다 보임'],
+  con:['내 로그인 권한을 통째로 맡김: 내 이름으로 메일·결제·게시가 나갈 수 있음','웹페이지에 숨긴 지시문(프롬프트 인젝션)에 속을 위험, 승인 없이 끝까지 달리는 모드도 있음','PC가 잠들면 작업이 멈춤. 24시간 클라우드 에이전트는 일부 사용자에게만 순차 제공','전화 대행 없음, 모바일 앱 아직'],
+  news:['12.4: Aside 2.0 — 여러 탭·계정 동시 작업, 활동 보기, 기기 간 암호화 동기화','12.7: 80억 원 시드 투자, 투자금은 미국 개발팀과 모바일 앱에'],
+  },
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keepB=s=>esc(s).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+document.getElementById('map').insertAdjacentHTML('beforeend',A.map(a=>`<a class="dot" href="#c-${a.k}" style="--c:var(--${a.k});left:${a.x}%;top:${a.y}%"><i></i><b>${esc(a.n)}</b></a>`).join(''));
+document.getElementById('legend').innerHTML=A.map(a=>`<span style="--c:var(--${a.k})">${esc(a.n)} — ${esc(a.tag)}</span>`).join('');
+document.getElementById('pickList').innerHTML=A.map(a=>`<a href="#c-${a.k}" style="--c:var(--${a.k})"><p>${esc(a.tag)}</p><strong>${esc(a.n)}</strong></a>`).join('');
+document.getElementById('cardList').innerHTML=A.map(a=>`<article class="card" id="c-${a.k}" style="--c:var(--${a.k})">
+ <header><i></i><div><h3>${esc(a.n)} <span class="meta">${esc(a.full)}</span></h3><div class="who">${esc(a.who)}</div></div></header>
+ <p class="one">${keepB(a.one)}</p>
+ <dl class="facts">${a.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
+ <div><h4>이렇게 씁니다</h4><ul>${li(a.use)}</ul></div>
+ <div class="pc"><div><h4>장점</h4><ul>${li(a.pro)}</ul></div><div class="con"><h4>단점·한계</h4><ul>${li(a.con)}</ul></div></div>
+ <div class="newbox"><h4>12월에 바뀐 것</h4><ul>${li(a.news)}</ul></div>
+ ${a.demo?`<a class="demo" href="${a.demo[0]}">▶ ${esc(a.demo[1])}</a>`:''}
+</article>`).join('');
+const R=[
+ ['성격','생활(쇼핑·나들이)','생활(네이버 안 쇼핑·예약)','업무(메일·일정·문서)','생활+업무 겸용','공공·생활(민원·증명서)','업무(웹 작업 자동화)'],
+ ['어떻게 말을 거나','앱·웹 채팅','앱 채팅','앱·웹 채팅 하나','앱 채팅','전화·문자·카톡·TV','PC 브라우저 옆 창'],
+ ['대리 전화',['✕'],['✕ 신중 검토'],['✕'],['○ 전화 대행'],['△ 에이닷올(SKT 고객 우선)'],['✕']],
+ ['먼저 알려 줌',['△ 앱 안 정리'],['○ 생활 패턴 제안'],['○ 아침 브리핑·수시 확인'],['○ 아침 브리핑·감시'],['△ 톡톡박사 선톡·혜택 알림'],['△ 루틴(예약 실행)']],
+ ['국내 생활 서비스','제휴 10곳 중심','네이버 전체 + 화면 조작','공식 언급 없음','네이버·쿠팡·정부24 등 넓음','증명서·코레일·국민연금 공식 연계','로그인한 사이트면 대부분'],
+ ['업무 도구','약함','네이버 메일·캘린더','커넥터 매우 많음','구글·노션·깃허브','한글(HWP) 편집·나라장터 정도','로그인한 웹 도구 전부'],
+ ['PC에서',['○ 웹'],['✕ 앱만'],['○ 웹·Mac'],['○ Windows·Mac 앱·웹 (12.10~)'],['○ 웹(+전화·TV)'],['○ Mac·Windows 앱']],
+ ['요금','기본 무료+유료','무료(한도)','유료 플랜에 포함','한국 무료(한도)','기본 기능 무료','무료 플랜+유료'],
+ ['데이터 학습·보관','기본값 학습(끌 수 있음)','자체 암호화 저장 · 답 만들 때 미국(오픈AI·구글)로 전송, 무저장 계약','Claude 설정 따름','미국 서버·무저장 계약 추진','180일~1년 보관·동의 필요','기억은 내 PC 파일'],
+ ['최소 나이','18세','19세','유료 구독자','16세(보호자 동의)','서비스별 확인','앱에서 확인'],
+];
+const cell=v=>Array.isArray(v)?`<td class="${v[0].startsWith('○')?'y':v[0].startsWith('✕')?'n':''}">${esc(v[0])}</td>`:`<td>${esc(v)}</td>`;
+document.getElementById('rows').innerHTML=R.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(cell).join('')}</tr>`).join('');
+const NEWS=[
+ ['12.04','aside','Aside','Aside 2.0 — 여러 탭·계정 동시 작업, 활동 보기, 기기 간 암호화 동기화'],
+ ['12.07','aside','Aside','80억 원 시드 투자, 출시 6개월 사용자 25만 명'],
+ ['12.10','muse','뮤즈','한국 정식 출시. 국내 제휴 10곳·카카오페이 결제. 상위 모델은 한국 제외'],
+ ['12.10','duet','클로드 듀엣','연구용 미리보기 끝, 대기 없이 150여 개국 유료 구독자에게 개방'],
+ ['12.10','pickle','피클','PC 버전 출시 — Windows·Mac 앱과 웹'],
+ ['12.15','modu','모두의 AI','에이닷올·톡톡박사·이음큐브 동시 출시. 첫날 접속 오류 뒤 정상화'],
+ ['12.16','bird','네이버 버드','출시. 초대제로 순차 확대, 만 19세 이상'],
+ ['12.17','pickle','피클','외부 모델 무저장 계약(ZDR) 추진 발표'],
+ ['12.17','bird','네이버 버드','개인정보 처리 안내에 미국 오픈AI·구글 국외 이전 명시 보도'],
+ ['12.18','bird','네이버 버드','“AI 진짜 리뷰” 1~2월 도입 계획, 전화 대행은 신중 검토 보도'],
+];
+document.getElementById('newsList').innerHTML=NEWS.map(([d,k,n,t])=>`<li style="--c:var(--${k})"><time>2026.${d}</time><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
